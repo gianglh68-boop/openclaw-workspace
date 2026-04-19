@@ -1,0 +1,7 @@
+.DS_Store
+*.log
+memory/
+response.json
+projects/discord-app/
+TOOLS.md
+!scripts/sync_github.py

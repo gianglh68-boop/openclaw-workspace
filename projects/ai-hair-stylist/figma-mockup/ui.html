@@ -1,0 +1,13 @@
+<div style="padding: 20px; font-family: sans-serif; text-align: center;">
+  <h2 style="color: #00BFA5;">Tóc Đẹp AI</h2>
+  <p>Generate 10 iOS Mockup Frames</p>
+  <button id="generate" style="background: #00BFA5; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; width: 100%;">
+    Generate Mockup
+  </button>
+</div>
+
+<script>
+document.getElementById('generate').onclick = () => {
+  parent.postMessage({ pluginMessage: { type: 'generate-mockup' } }, '*');
+}
+</script>

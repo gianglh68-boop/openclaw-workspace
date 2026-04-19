@@ -1,0 +1,17 @@
+STT,Bước nghiệp vụ,Mô tả chi tiết,Ghi chú/Yêu cầu kỹ thuật
+1,Login,Người dùng đăng nhập qua LINE (SSO) hoặc Google (SSO),Yêu cầu tích hợp LINE Login API / Google Auth
+2,Check Hói (Receding Hairline Check),Hệ thống yêu cầu người dùng vén tóc mái để kiểm tra vùng trán/đường chân tóc.,Phát hiện mức độ hói theo thang Norwood (Stage 1-7)
+3,Scan Chi Tiết (Face/Neck/Temples),Quét chi tiết 3D khuôn mặt; vùng cổ và vùng thái dương.,Sử dụng LiDAR (nếu có) hoặc Photogrammetry để dựng model 3D
+4,Đề xuất Style (Style/Name/Ref),Hệ thống phân tích dữ liệu scan để đưa ra các đề xuất kiểu tóc phù hợp (Tên kiểu; Ảnh Reference).,Thuật toán AI gợi ý dựa trên hình dáng khuôn mặt và chất tóc
+5,3D Try-on,Người dùng thử các kiểu tóc đề xuất trên mô hình 3D của chính mình.,Công nghệ AR (Augmented Reality) thời gian thực
+6,Design Cắt (Cutting Design),Hệ thống tạo ra các đường phân khu (sections) và chỉ dẫn góc cắt cụ thể.,Tạo ra bản đồ cắt (Haircut Blueprint) dựa trên mẫu đã chọn
+7,Estimate Thời Gian,Tính toán thời gian dự kiến để hoàn thành việc cắt và tạo kiểu.,Dựa trên độ phức tạp của kiểu tóc và kỹ năng (tự cắt hoặc thợ)
+8,Tracking Thời Gian,Đồng hồ đếm ngược và theo dõi tiến độ hoàn thành từng công đoạn.,Cảnh báo nếu thời gian thực tế vượt quá dự kiến
+9,Hoàn Thiện (Finishing),Kiểm tra độ đối xứng; hướng dẫn sấy và vuốt sáp/pomade.,Sử dụng camera để overlay so sánh với mẫu design ban đầu
+10,Lưu & Chia Sẻ,Lưu kết quả vào lịch sử; xuất file hướng dẫn hoặc chia sẻ lên MXH.,Lưu trữ cloud đồng bộ với tài khoản LINE/Google
+,,
+Hệ thống Quản lý (Web CMS),,
+- Dashboard tổng quan số lượng người dùng và lượt scan,,
+- Module quản lý người dùng (quản lý 1 tỷ email/user),Cần cấu trúc Database (BigData) tối ưu: Partitioning; Indexing; NoSQL/Elasticsearch
+- Quản lý thư viện kiểu tóc (Hair Library),,
+- Hệ thống đẩy thông báo (Push Notification) qua LINE,,

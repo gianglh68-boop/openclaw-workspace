@@ -1,0 +1,160 @@
+name: Scan&Ready CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - dev
+      - uat
+      - main
+  pull_request:
+    branches:
+      - main
+
+env:
+  AWS_REGION: ap-northeast-1
+  LAMBDA_FUNCTION_DEV: ScanReadyBackend_Dev
+  LAMBDA_FUNCTION_UAT: ScanReadyBackend_Uat
+  LAMBDA_FUNCTION_PROD: ScanReadyBackend
+
+jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Run linting
+        run: npm run lint
+
+  deploy-dev:
+    name: Deploy to DEV
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/dev'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --production
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Create deployment package
+        run: |
+          cd backend
+          zip -r function.zip src node_modules package.json lambda_function.js -x "*.git*" "reports/*" "*.DS_Store*" "node_modules/.cache/*"
+
+      - name: Deploy to Lambda DEV
+        run: |
+          aws lambda update-function-code \
+            --function-name ${{ env.LAMBDA_FUNCTION_DEV }} \
+            --zip-file fileb://backend/function.zip \
+            --region ${{ env.AWS_REGION }}
+
+      - name: Notify deployment
+        run: echo "✅ Deployed to DEV environment successfully!"
+
+  deploy-uat:
+    name: Deploy to UAT
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/uat'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --production
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Create deployment package
+        run: |
+          cd backend
+          zip -r function.zip src node_modules package.json lambda_function.js -x "*.git*" "reports/*" "*.DS_Store*" "node_modules/.cache/*"
+
+      - name: Deploy to Lambda UAT
+        run: |
+          aws lambda update-function-code \
+            --function-name ${{ env.LAMBDA_FUNCTION_UAT }} \
+            --zip-file fileb://backend/function.zip \
+            --region ${{ env.AWS_REGION }}
+
+      - name: Notify deployment
+        run: echo "✅ Deployed to UAT environment successfully!"
+
+  deploy-prod:
+    name: Deploy to PROD
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --production
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Create deployment package
+        run: |
+          cd backend
+          zip -r function.zip src node_modules package.json lambda_function.js -x "*.git*" "reports/*" "*.DS_Store*" "node_modules/.cache/*"
+
+      - name: Deploy to Lambda PROD
+        run: |
+          aws lambda update-function-code \
+            --function-name ${{ env.LAMBDA_FUNCTION_PROD }} \
+            --zip-file fileb://backend/function.zip \
+            --region ${{ env.AWS_REGION }}
+
+      - name: Notify deployment
+        run: echo "✅ Deployed to PROD environment successfully!"

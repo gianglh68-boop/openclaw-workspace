@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "skills": {
+    "google-search": {
+      "version": "1.0.0",
+      "installedAt": 1776300917163
+    },
+    "liang-tavily-search": {
+      "version": "1.0.1",
+      "installedAt": 1776301157597
+    },
+    "self-improving-agent": {
+      "version": "3.0.16",
+      "installedAt": 1776301937997
+    },
+    "model-usage": {
+      "version": "1.0.0",
+      "installedAt": 1776303258560
+    },
+    "klingai": {
+      "version": "1.1.0",
+      "installedAt": 1776389522280
+    },
+    "alibaba-wan": {
+      "version": "1.0.2",
+      "installedAt": 1776475984056
+    }
+  }
+}
