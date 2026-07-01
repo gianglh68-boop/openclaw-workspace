@@ -1,1 +1,9 @@
-{"lastChecks": {"gemini": 1713452640, "summary": 1713452640}}
+{
+  "lastChecks": {
+    "email": 1719820660,
+    "calendar": 0,
+    "weather": 0
+  },
+  "lastHeartbeat": 1751366687,
+  "notes": "Heartbeat at 20:44 JST - Cron jobs OK. Removed disabled check_weather job. Git has 58 modified files - may need review."
+}
