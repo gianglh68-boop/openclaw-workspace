@@ -10,8 +10,8 @@
       "installedAt": 1776301157597
     },
     "self-improving-agent": {
-      "version": "3.0.16",
-      "installedAt": 1776301937997
+      "version": "3.0.21",
+      "installedAt": 1778860195193
     },
     "model-usage": {
       "version": "1.0.0",
@@ -24,6 +24,50 @@
     "alibaba-wan": {
       "version": "1.0.2",
       "installedAt": 1776475984056
+    },
+    "composio": {
+      "version": "1.0.0",
+      "installedAt": 1777106613214
+    },
+    "skill-vetter": {
+      "version": "1.0.0",
+      "installedAt": 1778860143161
+    },
+    "skillscan": {
+      "version": "1.1.6",
+      "installedAt": 1778860147128
+    },
+    "proactive-agent": {
+      "version": "3.1.0",
+      "installedAt": 1778860160290
+    },
+    "humanizer": {
+      "version": "1.0.0",
+      "installedAt": 1778860163867
+    },
+    "multi-search-engine": {
+      "version": "2.1.3",
+      "installedAt": 1778860167612
+    },
+    "nano-banana-pro": {
+      "version": "1.0.1",
+      "installedAt": 1778860171322
+    },
+    "ontology": {
+      "version": "1.0.4",
+      "installedAt": 1778860174952
+    },
+    "auto-updater": {
+      "version": "1.0.0",
+      "installedAt": 1778860178653
+    },
+    "word-docx": {
+      "version": "1.0.2",
+      "installedAt": 1778860182267
+    },
+    "automation-workflows": {
+      "version": "0.1.0",
+      "installedAt": 1778860185718
     }
   }
 }

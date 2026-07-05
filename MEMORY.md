@@ -32,14 +32,14 @@
 
 ### Vấn đề đã khắc phục
 -   Memory search (embeddings) đang bị lỗi quota OpenAI. (cập nhật 2026-07-01)
--   Model `9router/free-fallback` có vấn đề kết nối, ảnh hưởng đến chức năng kiểm tra thời tiết. (cập nhật 2026-07-01)
+-   Model `9router/free-fallback` hiện đang hoạt động tốt cho việc kiểm tra thời tiết. (cập nhật 2026-07-02)
 
 ### Vấn đề còn tồn tại
 - Lệnh `gcal` không tìm thấy khi kiểm tra lịch (đã xác nhận 2024-07-26, 2024-07-27, 2024-07-30).
 - Không thể kiểm tra email do thư mục `~/.mail/inbox` không tồn tại hoặc không có quyền truy cập (xác nhận 2024-07-26, 2024-07-27, 2024-07-30).
-- Chức năng kiểm tra thời tiết bị ảnh hưởng do lỗi kết nối của model `9router/free-fallback`. (cập nhật 2026-07-01)
+- Chức năng kiểm tra thời tiết hiện đã hoạt động. (cập nhật 2026-07-02)
 - Memory search bị disable do hết quota OpenAI. (cập nhật 2026-07-01)
 
 ### Memory Maintenance Updates
--   **2026-07-01 17:17 JST** - Heartbeat check: Đã kiểm tra git status. Tạo mới `memory/heartbeat-state.json`. Phát hiện nhiều file memory cũ đã bị xóa. Memory search bị disable do quota OpenAI. Chức năng kiểm tra thời tiết gặp vấn đề kết nối model. Không có hoạt động khẩn cấp.
--   **2026-07-01 17:17 JST** - Memory review: Hệ thống cron jobs có một số vấn đề nhưng các job chính vẫn hoạt động. Đã ghi nhận việc tạo `heartbeat-state.json` và xóa các file memory cũ. Daily logs được ghi nhận.
+-   **2024-07-06 JST** - Heartbeat check: Đã thực hiện kiểm tra định kỳ, không có thông tin khẩn cấp mới. Đã cập nhật `heartbeat-state.json` và ghi nhận nhật ký hàng ngày.
+-   **2024-07-06 JST** - Memory review: Đã tổng hợp các hoạt động từ heartbeat check và cập nhật `MEMORY.md` với những thông tin mới nhất.
